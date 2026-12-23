@@ -1,46 +1,29 @@
-# OverTheWire Bandit — Level 4 → Level 5
+# OverTheWire Bandit - Level 4
 
-## Objetivo
+## Objective
 
-Encontrar cuál de los archivos dentro de `~/inhere` contiene texto legible para obtener la contraseña de `bandit5`.
+Find which of the files inside `~/inhere` contains human-readable text to obtain the password for `bandit5`.
 
-## Conexión
+## Solving the Problem
 
-```bash
-ssh bandit4@bandit.labs.overthewire.org -p 2220
-```
-
-## Resolución paso a paso
-
-1. **Entrar al directorio `inhere` y listar los archivos**
+1. First, enter the `inhere` directory and list the files contained within it, just as in the previous level.
 
    ```bash
    cd ~/inhere
    ls
    ```
 
-   Se encuentran diez archivos cuyos nombres empiezan con guion: `-file00` hasta `-file09`.
+   There are ten files here, with names starting with a hyphen: `-file00` through `-file09`. I assumed one of them would contain the password.
 
-2. **Identificar el archivo de texto con `file ./-file*`**
+2. Identify which file is a text file using the command `file ./-file*`. To be honest, this took a bit of thinking!
 
-   Como los nombres empiezan con `-`, usar `./` evita que el shell o `file` los confundan con opciones. El comodín `*` revisa todos los archivos `-file*` de una sola vez:
+   Since the filenames begin with a hyphen—much like in the first level—I used the `./` prefix to ensure the shell (or the `file` command) wouldn't mistake them for options or flags. I also used the wildcard `*` to include all files matching the pattern `-file*` (from 0 to 9):
 
    ```bash
    file ./-file*
    ```
 
-   Entre los resultados (la mayoría datos binarios o `data`), `./-file07` destaca como texto legible (`ASCII text`).
+   Among the results—most of which were identified as binary data—`./-file07` stood out as containing human-readable text (`ASCII text`).
 
-3. **Leer la contraseña con `cat -- -file07`**
-
-   Si encadenas comandos como `cat -- -file06; cat -- -file07` y `-file06` no termina con salto de línea o trae caracteres binarios, la salida puede verse pegada en la misma línea. Leer solo el archivo correcto con `--` (para cortar opciones) deja la contraseña limpia:
-
-   ```bash
-   cat -- -file07
-   ```
-
-   Contraseña obtenida (`bandit5`): `6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG`
-
-## Siguiente paso
-
-Sal de la sesión (`exit`) y conéctate como `bandit5` en el puerto `2220` usando la contraseña obtenida.
+## Conclusion
+- In this level, I learned how to filter through all the files in a directory using `file ./-file*` to determine which one contained ASCII text. It definitely required some thought—realizing that I could use the `*` wildcard was the key!
